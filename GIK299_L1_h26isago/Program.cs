@@ -6,71 +6,118 @@ class Program10
 {
     static void Main(string[] args)
     {
-        bool startaprogram = true;
-        
+
         //deklaration av mina variabler
-        double t;
-        double v;
-        double wct;
-        string enhet;
-        double vkmh;
+        double T;
+        double V;
+        double WCT;
+        string Enhet;
+        double Vkmh;
+        string Choice;
+        bool runprogram = true;
 
-        //frågar användaren om en temperatur
-        Console.WriteLine("Ange en temperatur i °C ");
-        
-        //läser in temperaturen
-        t = double.Parse(Console.ReadLine());
-        
-        //frågar användaren om en vindhastighet
-        Console.WriteLine("Ange vindhastigheten? ");
-       
-        //läser in vindtemperaturen
-        v = double.Parse(Console.ReadLine());
-        
-        //frågar använderan vilken enhet som används
-        Console.WriteLine("Ange 1 om det är i km/h: ");
-        Console.WriteLine("Ange 2 om det är i m/s: ");
-        
-        //läser in svar från användaren
-        enhet = Console.ReadLine();
-        
-        // ifall användaren skriver 1
-        if (enhet == "1")
+
+        while (runprogram == true)
+
         {
-            //beröknar wct-formeln
-            wct = 13.12
-                  + 0.6215 * t
-                  - 11.37 * Math.Pow(v, 0.16)
-                  + 0.3965 * t * Math.Pow(v, 0.16);
-            Console.WriteLine("Temperaturen känns som " + wct.ToString("F1") + " °C");
+            Console.WriteLine("1. Beräkna Wind chill-faktor ");
+            Console.WriteLine("2. Avsluta");
+
+            Choice = (Console.ReadLine());
+
+            switch (Choice)
+            {
+                case "1":
+                {
+
+
+                    Console.WriteLine("Då ska vi beräkna Wind chill-faktorn.");
+
+
+                    Console.WriteLine("Ange en temperatur i °C: ");
+
+                    while (true)
+                    {
+                        if (double.TryParse(Console.ReadLine(), out T))
+                        {
+                            break;
+                        }
+                        else
+                        {
+                            Console.WriteLine("Fel, testa igen och ange en siffra: ");
+                        }
+                    }
+
+                    Console.WriteLine("Ange vindhastigheten? ");
+
+                    while (true)
+                    {
+                        if (double.TryParse(Console.ReadLine(), out V))
+                        {
+                            break;
+
+                        }
+                        else
+                        {
+                            Console.WriteLine("Fel testa igen, ange (1) eller (2): ");
+                        }
+
+
+                    }
+
+                    //frågar använderan vilken enhet som används
+                    Console.WriteLine("Ange 1 om det är i km/h: ");
+                    Console.WriteLine("Ange 2 om det är i m/s: ");
+
+
+                    while (true)
+                    {
+                        Enhet = Console.ReadLine();
+
+                        if (Enhet == "1")
+                        {
+                            break;
+                        }
+                        //ifall användaren skriver
+                        else if (Enhet == "2")
+                        {
+                            //ändrar variabeln V till km/h istället för m/s
+                            V = V * 3.6;
+
+                            break;
+
+                        }
+                        else
+                        {
+                            Console.WriteLine("ogiltit svar, försök igen.");
+
+                        }
+
+                    }
+
+                    WCT = 13.12
+                          + 0.6215 * T
+                          - 11.37 * Math.Pow(V, 0.16)
+                          + 0.3965 * T * Math.Pow(V, 0.16);
+
+                    Console.WriteLine("Temperaturen känns som " + WCT.ToString("F1") + " °C");
+                    break;
+
+
+
+                }
+                case "2":
+                {
+                    runprogram = false;
+                    Console.WriteLine("Tråkigt. Jag hade gärna visat mitt program");
+                    break;
+                }
+                default:
+                {
+                    Console.WriteLine("Error. Välj (1) eller (2)");
+                    break;
+                }
+            }
         }
-            
-            //ifall användaren skriver 2
-        else if (enhet == "2") 
-        {    
-            //gör om v till km/h istället för m/s
-               vkmh = v * 3.6;
-               wct = 13.12
-                     + 0.6215 * t
-                     - 11.37 * Math.Pow(vkmh, 0.16)
-                     + 0.3965 * t * Math.Pow(vkmh, 0.16);
-               
-               Console.WriteLine("Temperaturen känns som " + wct.ToString("F1") + " °C");
-        }
-            
-            //else så användaren får ett felmeddelande ifall hen skriver in annat än 1 eller 2
-        else
-        {
-                
-                Console.WriteLine("ogiltit svar, starta om programet.");
-        }
-
-
-
-
-
-
-    
     }
-    
 }

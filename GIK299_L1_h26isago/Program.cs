@@ -13,6 +13,7 @@ class Program10
         double wct;
         string enhet;
         string userInput;
+        string valueWtc;
         bool runProgram = true;
 
         while (runProgram == true)
@@ -87,7 +88,7 @@ class Program10
                         }
                         else
                         {
-                            Console.WriteLine("ogiltit svar, försök igen.");
+                            Console.WriteLine("ogiltit svar, försök igen. Ange (1) eller (2)");
 
                         }
                         
@@ -99,24 +100,24 @@ class Program10
                           + 0.3965 * t * Math.Pow(v, 0.16);
 
                     if (wct <= -60)
-                    {
-                        Console.WriteLine("Stor risk för frostskada");
+                    { 
+                        valueWtc = "stor risk för frostskada";
                     }
                     else if (wct <= -35)
                     {
-                        Console.WriteLine("Risk för frostskada");
+                         valueWtc = "risk för frostskada";
                     }
                     else if (wct <= -25)
                     {
-                        Console.WriteLine("Det är mycket kallt");
+                         valueWtc = "det är mycket kallt";
                     }
                     else
-                    {
-                        Console.WriteLine("Det är kallt");
+                    { 
+                        valueWtc = "det är kallt";
                     }
                     
                     
-                    Console.WriteLine("Temperaturen känns som" + wct.ToString("F1") + " °C");
+                    Console.WriteLine("Temperaturen känns som " + wct.ToString("F1") + " °C" + ", och " + valueWtc);
                     break;
                 }
                 case "2":

@@ -15,15 +15,17 @@ class Program10
         string userInput;
         string valueWtc;
         bool runProgram = true;
-
         while (runProgram == true)
 
-        {
+        {     // Användaren får en meny
             Console.WriteLine("1. Beräkna Wind chill-faktor ");
             Console.WriteLine("2. Avsluta");
 
+            // användarens svar sparas som en variabel
             userInput = (Console.ReadLine());
 
+            // en switch för att styra vilket case som ska köras
+            // om användaren inte skriver 1 eller 2 så går den vidare till def
             switch (userInput)
             {
                 case "1":

@@ -12,11 +12,11 @@ class Program10
         double v =0; // vind med startvärde 0, fick det inte att funka utan =0
         double wct; //  wct för att spara värdet av formeln 
         string enhet; // för enhet ms/s eller km/h
-        string userInput; // köra programmet eller avsluta
-        string tempInput; //
-        string windInput;
-        string valueWtc;
-        bool run = true;
+        string userInput; // spara värdet ifall användaren vill köra programmet eller avsluta programmet
+        string tempInput; // användarens val av temp
+        string windInput; // användarens val av vind
+        string valueWtc; // vilket värde användarens resultat har i wct-klassifieringen
+        bool run = true; // för att köra programmet
         
         
         while (run == true)
@@ -137,7 +137,7 @@ class Program10
                               - 11.37 * Math.Pow(v, 0.16)
                               + 0.3965 * t * Math.Pow(v, 0.16);
 
-                         // en if-else för vilka temperaturer den nya wct variabeln ligger mellan
+                         // en if-else för vilka temperaturer den nya wct variabeln ligger mellan i wct-klassifieringen
                     if (wct <= -60)
                     { 
                         valueWtc = "stor risk för frostskada";
@@ -179,6 +179,6 @@ class Program10
                     break;
                 }
             }
-        }
+        }          //debugga hela programmet med step-over för att se hur värden tilldelades och färändrades
     }
 }

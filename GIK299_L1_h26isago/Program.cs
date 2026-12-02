@@ -17,15 +17,20 @@ class Program10
         bool runProgram = true;
         while (runProgram == true)
 
-        {     // Användaren får en meny
+        {
+             // ett litet välkomstmeddelande
+            Console.WriteLine("Hej, Välkommen till mitt program där vi ska beräkna Wind chill-faktorn.");
+            Console.WriteLine("");
+            
+            // Användaren får en meny
             Console.WriteLine("1. Beräkna Wind chill-faktor ");
             Console.WriteLine("2. Avsluta");
 
             // användarens svar sparas som en variabel
-            userInput = (Console.ReadLine());
-
+            //userInput = (Console.ReadLine());
+            userInput = "1";
             // en switch för att styra vilket case som ska köras
-            // om användaren inte skriver 1 eller 2 så går den vidare till def
+            // om användaren inte skriver 1 eller 2 så går den vidare till default
             switch (userInput)
             {
                 case "1":
@@ -34,72 +39,96 @@ class Program10
 
                     Console.WriteLine("Då ska vi beräkna Wind chill-faktorn.");
 
-
+                    // frågar användaren om en temperatur
                     Console.WriteLine("Ange en temperatur i °C: ");
-
+                    
+                    string tempInput = Console.ReadLine();
+                    
+                    // en while loop som gör att användaren måste skriva in siffror
+                    // annars för användaren ett felmeddelande om att ange ett nummer
+                    // jag använder (true) för att loopen ska fortsätta till ett giltigt svar ges
+                    // break används för att gå ur loopen och fortsätta programmet
                     while (true)
                     {
-                        if (double.TryParse(Console.ReadLine(), out t))
+                       
+                        
+                        
+                        if (double.TryParse(tempInput, out t))
                         {
+                            Console.WriteLine(t);
                             break;
                         }
                         else
                         {
-                            Console.WriteLine("Fel, testa igen och ange en siffra: ");
+                            Console.WriteLine("Fel, testa igen och ange ett nummer: ");
                         }
                     }
 
                     Console.WriteLine("Ange vindhastigheten? ");
 
+                    string windInput = Console.ReadLine();
+                    
+                    // en while loop som gör att användaren måste skriva in siffror
+                    // annars för användaren ett felmeddelande om att ange ett nummer
+                    // jag använder (true) för att loopen ska fortsätta till ett giltigt svar ges
+                    // break används för att gå ur loopen och fortsätta programmet
                     while (true)
                     {
-                        if (double.TryParse(Console.ReadLine(), out v))
+                        if (double.TryParse(windInput, out v))
                         {
+                            Console.WriteLine(v);
                             break;
 
                         }
                         else
                         {
-                            Console.WriteLine("Fel testa igen: ");
+                            Console.WriteLine("Fel, testa igen och ange ett nummer ");
                         }
 
 
                     }
 
-                    //frågar använderan vilken enhet som används
+                    //frågar användaren vilken enhet som används
                     Console.WriteLine("Ange 1 om det är i km/h: ");
                     Console.WriteLine("Ange 2 om det är i m/s: ");
-
-
-                    while (true)
-                    {
+                    
+                        // sparar ner användarens svar i en string variabel
                         enhet = Console.ReadLine();
-
-                        if (enhet == "1")
+                        
+                        // en if/else-sats för vilket av alternativen användaren väljer
+                        // ifall personen skriver något annat än 1 eller 2 får hen ett felmeddelande
+                        // och samma som innan så ska loopen fortsätta tills jag får ett giltigt svar (true)
+                        while (true)
                         {
-                            break;
-                        }
-                        //ifall användaren skriver
-                        else if (enhet == "2")
-                        {
-                            //ändrar variabeln V till km/h istället för m/s
-                            v = v * 3.6;
 
-                            break;
+                            // ifall användaren skriver 1
+                            if (enhet == "1")
+                            {
+                                break;
+                            }
+                            //ifall användaren skriver 2
+                            else if (enhet == "2")
+                            {
+                                //ändrar variabeln v till km/h istället för m/s
+                                v = v * 3.6;
 
-                        }
-                        else
-                        {
-                            Console.WriteLine("ogiltit svar, försök igen. Ange (1) eller (2)");
+                                break;
+
+                            }
+                            else
+                            {       // ifall användaren skriver annat än 1 eller 2
+                                Console.WriteLine("ogiltit svar, försök igen. Ange (1) eller (2)");
+
+                            }
+
 
                         }
                         
-                    }
-
-                    wct = 13.12
-                          + 0.6215 * t
-                          - 11.37 * Math.Pow(v, 0.16)
-                          + 0.3965 * t * Math.Pow(v, 0.16);
+                        // Wind chill formeln
+                        wct = 13.12
+                              + 0.6215 * t
+                              - 11.37 * Math.Pow(v, 0.16)
+                              + 0.3965 * t * Math.Pow(v, 0.16);
 
                     if (wct <= -60)
                     { 
@@ -111,16 +140,21 @@ class Program10
                     }
                     else if (wct <= -25)
                     {
-                         valueWtc = "det är mycket kallt";
+                         valueWtc = " mycket kallt";
                     }
                     else
                     { 
-                        valueWtc = "det är kallt";
+                        valueWtc = "kallt";
                     }
                     
                     
-                    Console.WriteLine("Temperaturen känns som " + wct.ToString("F1") + " °C" + ", och " + valueWtc);
+                    Console.WriteLine("Wind chill-faktorn är " + wct.ToString("F1") + " °C." + " Det är " + valueWtc + ".");
+                    Console.WriteLine("");
+                    Console.WriteLine("");
+                    Console.WriteLine("");
                     break;
+                    
+                    
                 }
                 case "2":
                 {

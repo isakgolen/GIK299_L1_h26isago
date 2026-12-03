@@ -9,7 +9,7 @@ class Program10
 
         //deklaration av mina variabler
         double t; // temperatur
-        double v = 0 ; // vind med startvärde 0, fick det inte att funka utan =0, fick lov att fråga AI2
+        double v = 0 ; // vind med startvärde 0, fick det inte att funka utan =0, fick lov att fråga AI
         double wct; //  wct för att spara värdet av formeln 
         string enhet; // för enhet ms/s eller km/h
         string userInput; // spara värdet ifall användaren vill köra programmet eller avsluta programmet
@@ -174,6 +174,6 @@ class Program10
                     break;
                 }
             }
-        }          //debugga hela programmet med step-over för att se hur värden tilldelades och färändrades
+        }          //debugga hela programmet med step-over för att se hur värden tilldelades och färändrades i variablerna
     }
 }

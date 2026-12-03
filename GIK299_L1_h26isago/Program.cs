@@ -9,7 +9,7 @@ class Program10
 
         //deklaration av mina variabler
         double t; // temperatur
-        double v =0; // vind med startvärde 0, fick det inte att funka utan =0
+        double v = 0 ; // vind med startvärde 0, fick det inte att funka utan =0, fick lov att fråga AI2
         double wct; //  wct för att spara värdet av formeln 
         string enhet; // för enhet ms/s eller km/h
         string userInput; // spara värdet ifall användaren vill köra programmet eller avsluta programmet
@@ -24,7 +24,6 @@ class Program10
         {
              // ett litet välkomstmeddelande
             Console.WriteLine("Hej, Välkommen till mitt program där vi ska beräkna Wind chill-faktorn.");
-            Console.WriteLine("");
             
             // Användaren får en meny
             Console.WriteLine("1. Beräkna Wind chill-faktor ");
@@ -158,11 +157,7 @@ class Program10
                      // en utskrift till användaren där wct variben konverteras till en string med en decimal (F1)
                     Console.WriteLine("Wind chill-faktorn är " + wct.ToString("F1") + " °C." + " Det är " + valueWtc + ".");
                     Console.WriteLine("");
-                    Console.WriteLine("");
-                    Console.WriteLine("");
                     break;
-                    
-                    
                 }
                 case "2":
                 {
